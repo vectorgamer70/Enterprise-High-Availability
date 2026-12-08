@@ -1,0 +1,526 @@
+COREsw1#sh run
+Building configuration...
+
+Current configuration : 4077 bytes
+!
+version 16.3.2
+service timestamps log datetime msec
+service timestamps debug datetime msec
+service password-encryption
+!
+hostname COREsw1
+!
+!
+no profinet
+enable secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+!
+!
+!
+!
+!
+aaa new-model
+!
+aaa authentication login default local 
+!
+!
+!
+!
+clock timezone eastern -5
+!
+!
+!
+!
+no ip cef
+ip routing
+!
+no ipv6 cef
+!
+!
+!
+username cisco privilege 15 password 7 0822455D0A16
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name example.com
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 1-101,103,999 priority 4096
+spanning-tree vlan 102,104 priority 8192
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport mode trunk
+!
+interface Port-channel2
+ no switchport
+ ip address 10.0.0.2 255.255.255.252
+ ip ospf 1 area 0
+!
+interface Port-channel3
+ no switchport
+ ip address 10.0.0.10 255.255.255.252
+ ip ospf 1 area 0
+!
+interface GigabitEthernet1/0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 101,103-104,999
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface GigabitEthernet1/0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 102-103,999
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface GigabitEthernet1/0/3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 101-104,999
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface GigabitEthernet1/0/4
+ switchport mode trunk
+ channel-group 1 mode desirable
+!
+interface GigabitEthernet1/0/5
+ switchport mode trunk
+ channel-group 1 mode desirable
+!
+interface GigabitEthernet1/0/6
+ shutdown
+!
+interface GigabitEthernet1/0/7
+ shutdown
+!
+interface GigabitEthernet1/0/8
+ shutdown
+!
+interface GigabitEthernet1/0/9
+ shutdown
+!
+interface GigabitEthernet1/0/10
+ shutdown
+!
+interface GigabitEthernet1/0/11
+ shutdown
+!
+interface GigabitEthernet1/0/12
+ shutdown
+!
+interface GigabitEthernet1/0/13
+ shutdown
+!
+interface GigabitEthernet1/0/14
+ shutdown
+!
+interface GigabitEthernet1/0/15
+ shutdown
+!
+interface GigabitEthernet1/0/16
+ shutdown
+!
+interface GigabitEthernet1/0/17
+ shutdown
+!
+interface GigabitEthernet1/0/18
+ shutdown
+!
+interface GigabitEthernet1/0/19
+ shutdown
+!
+interface GigabitEthernet1/0/20
+ shutdown
+!
+interface GigabitEthernet1/0/21
+ no switchport
+ no ip address
+ channel-group 2 mode desirable
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/22
+ no switchport
+ no ip address
+ channel-group 2 mode desirable
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/23
+ no switchport
+ no ip address
+ ip ospf 1 area 0
+ channel-group 3 mode desirable
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/24
+ no switchport
+ no ip address
+ ip ospf 1 area 0
+ channel-group 3 mode desirable
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/1/1
+ shutdown
+!
+interface GigabitEthernet1/1/2
+ shutdown
+!
+interface GigabitEthernet1/1/3
+ shutdown
+!
+interface GigabitEthernet1/1/4
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan101
+ mac-address 00e0.f9ec.9d01
+ ip address 10.1.1.2 255.255.255.0
+ ip helper-address 10.1.3.10
+ standby 1 ip 10.1.1.1
+ standby 1 priority 150
+ standby 1 preempt
+!
+interface Vlan102
+ mac-address 00e0.f9ec.9d02
+ ip address 10.1.2.2 255.255.255.0
+ ip helper-address 10.1.3.10
+ standby 1 ip 10.1.2.1
+!
+interface Vlan103
+ mac-address 00e0.f9ec.9d03
+ ip address 10.1.3.2 255.255.255.0
+ standby 1 ip 10.1.3.1
+ standby 1 priority 150
+ standby 1 preempt
+!
+interface Vlan104
+ mac-address 00e0.f9ec.9d04
+ ip address 10.1.4.2 255.255.255.0
+ standby 1 ip 10.1.4.1
+!
+interface Vlan999
+ mac-address 00e0.f9ec.9d05
+ ip address 10.9.1.2 255.255.255.0
+ standby 1 ip 10.9.1.1
+ standby 1 priority 150
+ standby 1 preempt
+!
+router ospf 1
+ router-id 3.3.3.3
+ log-adjacency-changes
+ network 10.1.0.0 0.0.255.255 area 0
+ network 10.9.1.0 0.0.0.255 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+access-list 10 permit host 10.1.4.10
+!
+!
+!
+!
+!
+logging 10.1.3.20
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ access-class 10 in
+ login authentication default
+ transport input ssh
+line vty 5 15
+ access-class 10 in
+ login authentication default
+ transport input ssh
+!
+!
+!
+ntp server 10.1.3.20
+!
+end
+
+COREsw2#sh run
+Building configuration...
+
+Current configuration : 4034 bytes
+!
+version 16.3.2
+service timestamps log datetime msec
+service timestamps debug datetime msec
+service password-encryption
+!
+hostname COREsw2
+!
+!
+no profinet
+enable secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+!
+!
+!
+!
+!
+aaa new-model
+!
+aaa authentication login default local 
+!
+!
+!
+!
+clock timezone eastern -5
+!
+!
+!
+!
+no ip cef
+ip routing
+!
+no ipv6 cef
+!
+!
+!
+username cisco privilege 15 password 7 0822455D0A16
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name example.com
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 102,104 priority 4096
+spanning-tree vlan 1-101,103,999 priority 8192
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport mode trunk
+!
+interface Port-channel2
+ no switchport
+ ip address 10.0.0.6 255.255.255.252
+ ip ospf 1 area 0
+!
+interface Port-channel3
+ no switchport
+ ip address 10.0.0.14 255.255.255.252
+ ip ospf 1 area 0
+!
+interface GigabitEthernet1/0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 101,103-104,999
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface GigabitEthernet1/0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 102-103,999
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface GigabitEthernet1/0/3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 101-104,999
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface GigabitEthernet1/0/4
+ switchport mode trunk
+ channel-group 1 mode desirable
+!
+interface GigabitEthernet1/0/5
+ switchport mode trunk
+ channel-group 1 mode desirable
+!
+interface GigabitEthernet1/0/6
+ shutdown
+!
+interface GigabitEthernet1/0/7
+ shutdown
+!
+interface GigabitEthernet1/0/8
+ shutdown
+!
+interface GigabitEthernet1/0/9
+ shutdown
+!
+interface GigabitEthernet1/0/10
+ shutdown
+!
+interface GigabitEthernet1/0/11
+ shutdown
+!
+interface GigabitEthernet1/0/12
+ shutdown
+!
+interface GigabitEthernet1/0/13
+ shutdown
+!
+interface GigabitEthernet1/0/14
+ shutdown
+!
+interface GigabitEthernet1/0/15
+ shutdown
+!
+interface GigabitEthernet1/0/16
+ shutdown
+!
+interface GigabitEthernet1/0/17
+ shutdown
+!
+interface GigabitEthernet1/0/18
+ shutdown
+!
+interface GigabitEthernet1/0/19
+ shutdown
+!
+interface GigabitEthernet1/0/20
+ shutdown
+!
+interface GigabitEthernet1/0/21
+ no switchport
+ no ip address
+ channel-group 2 mode desirable
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/22
+ no switchport
+ no ip address
+ channel-group 2 mode desirable
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/23
+ no switchport
+ no ip address
+ ip ospf 1 area 0
+ channel-group 3 mode desirable
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/24
+ no switchport
+ no ip address
+ ip ospf 1 area 0
+ channel-group 3 mode desirable
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/1/1
+ shutdown
+!
+interface GigabitEthernet1/1/2
+ shutdown
+!
+interface GigabitEthernet1/1/3
+ shutdown
+!
+interface GigabitEthernet1/1/4
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan101
+ mac-address 000d.bd74.6701
+ ip address 10.1.1.3 255.255.255.0
+ ip helper-address 10.1.3.10
+ standby 1 ip 10.1.1.1
+!
+interface Vlan102
+ mac-address 000d.bd74.6702
+ ip address 10.1.2.3 255.255.255.0
+ ip helper-address 10.1.3.10
+ standby 1 ip 10.1.2.1
+ standby 1 priority 150
+ standby 1 preempt
+!
+interface Vlan103
+ mac-address 000d.bd74.6703
+ ip address 10.1.3.3 255.255.255.0
+ standby 1 ip 10.1.3.1
+!
+interface Vlan104
+ mac-address 000d.bd74.6704
+ ip address 10.1.4.3 255.255.255.0
+ standby 1 ip 10.1.4.1
+ standby 1 priority 150
+ standby 1 preempt
+!
+interface Vlan999
+ mac-address 000d.bd74.6705
+ ip address 10.9.1.3 255.255.255.0
+ standby 1 ip 10.9.1.1
+!
+router ospf 1
+ router-id 4.4.4.4
+ log-adjacency-changes
+ network 10.1.0.0 0.0.255.255 area 0
+ network 10.9.1.0 0.0.0.255 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+access-list 10 permit host 10.1.4.10
+!
+!
+!
+!
+!
+logging 10.1.3.20
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ access-class 10 in
+ login authentication default
+ transport input ssh
+line vty 5 15
+ access-class 10 in
+ login authentication default
+ transport input ssh
+!
+!
+!
+ntp server 10.1.3.20
+!
+end
+
+
+
